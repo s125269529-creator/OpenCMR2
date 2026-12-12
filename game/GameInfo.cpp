@@ -644,11 +644,7 @@ int OptionMovie_StartPlayback(char *path, Texture *pTexture, short *pRect, unsig
 int OptionMovie_Open(char *fileName, unsigned int trackIndex)
 {
     g_pUnk0x00831ad0 = Movie_Open(fileName, trackIndex);
-    while (g_pUnk0x00831ad0 == NULL) {
-        if (!CInstallInfo::ShowNoCDErrorMessage())
-            return 0;
-        g_pUnk0x00831ad0 = Movie_Open(fileName, trackIndex);
-    }
+    if (g_pUnk0x00831ad0 == NULL) return 0;
 
     g_binkMovieWidth = Movie_GetWidth(g_pUnk0x00831ad0);
     g_binkMovieHeight = Movie_GetHeight(g_pUnk0x00831ad0);
