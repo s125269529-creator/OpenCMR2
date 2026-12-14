@@ -8298,6 +8298,12 @@ classes:
     if (Graphics_AllCarsFullDetail())
         lod = 1;
     pRecord = &g_carScenes[car];
+    // Arcade Damage Edition V1
+    if (mode == 5 || mode == 6 || mode == 7) {
+        letter = 'A';
+        lod = 1;
+        hasVariant = 0;
+    }
     pRecord->detailCode = letter;
     teamByte = (BYTE)team;
     g_unk0x0054260c[car] = model;
@@ -8374,7 +8380,9 @@ wheelsDone:
     }
     SceneNode_SetMeshFlagBits(pRecord->bodyNode, car);
     SceneNode_SetMeshFlagBits(pRecord->rootNode, car);
-    if (rallyMode || ((char)RallyData_GetSelectionFlag28() && (char)CGameInfo::GetSoundOptionBit30())) {
+    if (mode == 5 || mode == 6 || mode == 7) {
+        CarDamage_SetModelEnabled(1, car);
+    } else if (rallyMode || ((char)RallyData_GetSelectionFlag28() && (char)CGameInfo::GetSoundOptionBit30())) {
         if ((char)RallyData_GetSelectionFlag28())
             CGameInfo::GetSoundOptionBit30();
     } else {

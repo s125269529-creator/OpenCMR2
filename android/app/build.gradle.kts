@@ -55,7 +55,7 @@ android {
     ndkVersion = "30.0.16248370"
 
     defaultConfig {
-        applicationId = "io.github.pablocpas.opencmr2"
+        applicationId = "io.github.pablocpas.opencmr2.damage"
         // Android 10: Vulkan 1.1 on every 64-bit device.
         minSdk = 29
         targetSdk = 37
